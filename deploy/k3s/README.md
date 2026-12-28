@@ -84,6 +84,6 @@ CCE then POSTs to `http://sehati.sehati.svc.cluster.local:8080/sehati/fhir` insi
 |---|---|
 | Roll out a new image | `sudo kubectl -n sehati set image deploy/sehati sehati=ghcr.io/openphc/sehati-app:vN` (and update the tag here) |
 | Change a setting | Edit the Secret (or the env in `deployment.yaml`), then `sudo kubectl -n sehati rollout restart deploy/sehati` |
-| Turn booking on | Set `SEHATI_BOOKING_ENABLED` to `true` in `deployment.yaml` (plus `SEHATI_BOOKING_PERFORMER` and any changed Raqeem setting in the Secret), apply, restart |
+| Turn booking on | Set `SEHATI_BOOKING_ENABLED` to `true` in `deployment.yaml` (plus `SEHATI_BOOKING_ZONE` and any changed Raqeem setting), apply, restart |
 | Logs | `sudo kubectl -n sehati logs deploy/sehati -f` |
 | Remove it all | Delete the two ccedb rows (mapping first), `sudo kubectl -n cce-dev delete networkpolicy intelligence-to-sehati`, `sudo kubectl delete ns sehati`, `DROP DATABASE sehati; DROP ROLE sehati;` |
